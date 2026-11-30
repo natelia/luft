@@ -40,6 +40,13 @@ def test_sentence_bad_run():
     assert sentence("run", "bad", None, None) == "Dziś odpuść bieg — powietrze nie sprzyja."
 
 
+def test_sentence_bad_with_window():
+    # Even at a bad level, a clean future window is a forecast worth telling.
+    assert sentence("run", "bad", (16, 18), None) == (
+        "Dziś jeszcze odpuść bieg — po 16:00 zrobi się lepiej."
+    )
+
+
 def test_sentence_table_complete():
     # Every activity x level must render, with and without a window.
     for activity in THRESHOLDS:
